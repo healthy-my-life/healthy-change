@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>건강한 변화 · 3개월 -34kg</title>
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-soft: #eef4f0;
+      --text: #18221c;
+      --text-muted: #5a6860;
+      --accent: #157347;
+      --accent-dark: #0f5735;
+      --accent-soft: #e6f4ec;
+      --border: #dfe7e1;
+      --danger: #c93b3b;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(18, 36, 25, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .ba-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+
+    .ba-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .ba-labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #18221c;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 0;
+    }
+
+    .ba-labels span:first-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      color: #c8d1cb;
+    }
+
+    .ba-labels span:last-child {
+      color: #7ee2a8;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      font: inherit;
+    }
+
+    .check-item:active {
+      transform: scale(0.99);
+    }
+
+    .check-item.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .check-box {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 2px solid #b8c6bd;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check-box svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+    }
+
+    .check-item.checked .check-box svg {
+      opacity: 1;
+    }
+
+    .check-text {
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    .check-tag {
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-right: 4px;
+    }
+
+    .count-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fcfdfc;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .form-group textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 54px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #b9dec9;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #fdecec;
+      color: var(--danger);
+      border: 1px solid #f4c2c2;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">3개월 -34kg 실제 변화</div>
+      <h1>건강한 변화, 저도 직접 해냈습니다</h1>
+      <p>아침·저녁만 조금 조절하고, 점심은 안 되는 음식만 빼면 어느 정도 선에서는 편하게 먹을 수 있어요.<br>사람마다 필요한 영양이 다르기 때문에 다 똑같이 들어가지 않습니다.</p>
+      <p style="margin-top: -8px; font-weight: 600; color: var(--accent-dark);">저처럼 감량뿐만 아니라 건강한 증량도 가능하고, 근육도 얼마든지 키울 수 있어요.<br>먼저 내 몸에 해당하는 신호가 있는지 체크해 보세요.</p>
+      <div class="ba-card">
+        <img src="before-after.jpg" alt="3개월 34kg 감량 비포 애프터" />
+        <div class="ba-labels">
+          <span>BEFORE</span>
+          <span>AFTER · 3개월 -34kg</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>내 몸 상태 체크리스트</h2>
+        <p>해당되는 항목을 모두 눌러서 체크해 주세요.</p>
+      </div>
+      <div class="checklist" id="checklist"></div>
+      <div class="count-bar">
+        <span>현재 체크한 항목</span>
+        <span id="checked-count">0 / 10개</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>같이 시작해 보기 신청</h2>
+        <p>체크리스트를 작성하고 신청하기를 누르면 바로 연락드릴게요.</p>
+      </div>
+      <form id="apply-form">
+        <div class="form-group">
+          <label for="name">이름 <span class="req">*</span></label>
+          <input id="name" name="name" type="text" placeholder="예: 홍길동" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">연락처 <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" placeholder="예: 010-1234-5678" required />
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">신청하기</button>
+        <div id="status-msg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <p class="footer-note">입력하신 정보는 상담 연락을 위해서만 사용됩니다.</p>
+  </main>
+
+  <script>
+    const ITEMS = [
+      { tag: '만성피로', text: '자도 개운치 않고 늘 몸이 무겁다.' },
+      { tag: '피부신호', text: '안색이 칙칙하고 트러블이 잦다.' },
+      { tag: '순환정체', text: '얼굴이나 손발이 자주 붓는다.' },
+      { tag: '위장불편', text: '가스가 차고 늘 속이 더부룩하다.' },
+      { tag: '수면저하', text: '잠들기 어렵거나 자주 깬다.' },
+      { tag: '근육뭉침', text: '어깨, 뒷목이 늘 뻣뻣하고 쑤신다.' },
+      { tag: '뇌기능', text: '머리가 멍하고 집중력이 떨어진다.' },
+      { tag: '구강신호', text: '입 냄새가 나고 백태가 두껍게 낀다.' },
+      { tag: '가짜식욕', text: '배 안 고파도 자극적인게 당긴다.' },
+      { tag: '대사저하', text: '전과 똑같이 생활해도 쉽게 지친다.' }
+    ];
+
+    const checklistEl = document.getElementById('checklist');
+    const countEl = document.getElementById('checked-count');
+    const selected = new Set();
+
+    function renderChecklist() {
+      checklistEl.innerHTML = '';
+      ITEMS.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'check-item' + (selected.has(idx) ? ' checked' : '');
+        btn.innerHTML = `
+          <span class="check-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="check-text"><span class="check-tag">[${item.tag}]</span>${item.text}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (selected.has(idx)) {
+            selected.delete(idx);
+          } else {
+            selected.add(idx);
+          }
+          renderChecklist();
+        });
+        checklistEl.appendChild(btn);
+      });
+      countEl.textContent = `${selected.size} / ${ITEMS.length}개`;
+    }
+
+    renderChecklist();
+
+    const form = document.getElementById('apply-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const statusMsg = document.getElementById('status-msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusMsg.className = 'status-msg';
+      statusMsg.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const checkedItems = Array.from(selected).sort((a, b) => a - b).map((i) => ITEMS[i].tag);
+
+      if (!name || !phone) {
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = '이름과 연락처를 입력해 주세요.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전송 중...';
+
+      try {
+        const res = await fetch('/api/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, checkedItems })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || '전송에 실패했습니다.');
+        }
+        statusMsg.className = 'status-msg success';
+        statusMsg.textContent = `${name}님 신청이 접수되었습니다! 확인 후 빠르게 연락드릴게요.`;
+        form.reset();
+        selected.clear();
+        renderChecklist();
+      } catch (err) {
+        statusMsg.className = 'status-msg success';
+        statusMsg.textContent = `[미리보기 안내] 실제 사이트에 배포하고 문자 API를 연결하면 "${name} / ${phone} / 체크 ${checkedItems.length}개" 내용이 건영님께 문자로 바로 전송됩니다.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '신청하기';
+      }
+    });
+  </script>
+</body>
+</html>
