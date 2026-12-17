@@ -294,6 +294,71 @@
       cursor: not-allowed;
     }
 
+    .submit-btn.kakao {
+      background: #FEE500;
+      color: #191919;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .submit-btn.kakao:hover {
+      background: #f2d900;
+    }
+
+    .submit-btn.kakao svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+    }
+
+    .status-msg strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .status-msg p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+    }
+
+    .recopy-btn {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid var(--accent);
+      background: #fff;
+      color: var(--accent-dark);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .recopy-btn:active {
+      transform: scale(0.99);
+    }
+
+    .kakao-link {
+      display: block;
+      margin-top: 8px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #FEE500;
+      color: #191919;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .kakao-link:active {
+      background: #f2d900;
+    }
+
     .status-msg {
       margin-top: 14px;
       padding: 14px;
@@ -356,7 +421,7 @@
     <section class="section">
       <div class="section-header">
         <h2>같이 시작해 보기 신청</h2>
-        <p>체크리스트를 작성하고 신청하기를 누르면 바로 연락드릴게요.</p>
+        <p>이름과 연락처를 적고 아래 버튼을 누르면 신청 내용이 자동으로 복사되고, 1:1 카카오톡 상담 채팅이 열립니다. 열린 채팅창에 붙여넣어 보내주시면 바로 상담 도와드릴게요.</p>
       </div>
       <form id="apply-form">
         <div class="form-group">
@@ -367,7 +432,10 @@
           <label for="phone">연락처 <span class="req">*</span></label>
           <input id="phone" name="phone" type="tel" placeholder="예: 010-1234-5678" required />
         </div>
-        <button type="submit" class="submit-btn" id="submit-btn">신청하기</button>
+        <button type="submit" class="submit-btn kakao" id="submit-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.99 3 3 6.14 3 10.02c0 2.5 1.64 4.69 4.13 5.94-.18.63-.65 2.29-.75 2.65-.12.45.17.44.35.32.15-.1 2.35-1.56 3.31-2.2.64.09 1.3.14 1.96.14 5.01 0 9-3.14 9-7.02S17.01 3 12 3z"/></svg>
+          카카오톡으로 상담 신청하기
+        </button>
         <div id="status-msg" class="status-msg"></div>
       </form>
     </section>
@@ -421,8 +489,70 @@
     renderChecklist();
 
     const form = document.getElementById('apply-form');
-    const submitBtn = document.getElementById('submit-btn');
     const statusMsg = document.getElementById('status-msg');
+
+    const KAKAO_URL = 'https://open.kakao.com/o/sce1KW1i';
+    let lastSummary = '';
+
+    // 모바일 사파리·인앱 브라우저에서도 동작하도록 textarea + execCommand 폴백을 둔다.
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.padding = '0';
+      ta.style.border = 'none';
+      ta.style.outline = 'none';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      const sel = document.getSelection();
+      const prevRange = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      if (sel) {
+        sel.removeAllRanges();
+        if (prevRange) sel.addRange(prevRange);
+      }
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(
+          () => true,
+          () => legacyCopy(text)
+        );
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function showCopiedMessage(copied) {
+      statusMsg.className = 'status-msg success';
+      statusMsg.innerHTML = `
+        <strong>${copied ? '신청 내용이 복사되었습니다!' : '신청 내용을 준비했습니다.'}</strong>
+        <p>${copied ? '열린 카카오톡 채팅창의 입력창을 길게 눌러 <b>붙여넣기</b> 해 주세요.' : '아래 <b>내용 다시 복사</b>를 눌러 복사한 뒤, 열린 카카오톡 채팅창에 붙여넣어 주세요.'}
+        채팅창이 열리지 않았다면 아래 <b>카카오톡 오픈채팅 바로 열기</b>를 눌러 주세요.</p>
+        <button type="button" class="recopy-btn" id="recopy-btn">내용 다시 복사</button>
+        <a class="kakao-link" href="https://open.kakao.com/o/sce1KW1i" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 바로 열기</a>
+      `;
+      const recopyBtn = document.getElementById('recopy-btn');
+      recopyBtn.addEventListener('click', async () => {
+        const ok = await copyText(lastSummary);
+        recopyBtn.textContent = ok ? '복사 완료! 채팅창에 붙여넣어 주세요' : '복사에 실패했어요. 내용을 직접 선택해 주세요';
+      });
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -439,31 +569,16 @@
         return;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = '전송 중...';
+      lastSummary = `[건강한 변화 상담 신청]\n이름: ${name}\n연락처: ${phone}\n체크 항목 (${checkedItems.length}/10개): ${checkedItems.length ? checkedItems.join(', ') : '없음'}`;
 
-      try {
-        const res = await fetch('/api/apply', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, phone, checkedItems })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || '전송에 실패했습니다.');
-        }
-        statusMsg.className = 'status-msg success';
-        statusMsg.textContent = `${name}님 신청이 접수되었습니다! 확인 후 빠르게 연락드릴게요.`;
-        form.reset();
-        selected.clear();
-        renderChecklist();
-      } catch (err) {
-        statusMsg.className = 'status-msg success';
-        statusMsg.textContent = `[미리보기 안내] 실제 사이트에 배포하고 문자 API를 연결하면 "${name} / ${phone} / 체크 ${checkedItems.length}개" 내용이 건영님께 문자로 바로 전송됩니다.`;
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '신청하기';
-      }
+      // 복사는 사용자 동작(제출) 안에서 먼저 처리하고, 그 다음 채팅창을 연다.
+      const copied = await copyText(lastSummary);
+      window.open(KAKAO_URL, '_blank', 'noopener,noreferrer');
+      showCopiedMessage(copied);
+
+      form.reset();
+      selected.clear();
+      renderChecklist();
     });
   </script>
 </body>
