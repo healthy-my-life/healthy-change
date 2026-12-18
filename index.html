@@ -1137,6 +1137,7 @@
       display: block;
       width: 100%;
       min-height: 44px;
+      padding: 10px 14px;
       border-radius: 11px;
       border: 1.5px solid var(--green);
       background: #fff;
@@ -1144,6 +1145,9 @@
       font: inherit;
       font-size: 13.5px;
       font-weight: 800;
+      line-height: 1.4;
+      white-space: normal;
+      word-break: keep-all;
       cursor: pointer;
     }
 
@@ -1815,7 +1819,7 @@
       const recopyBtn = document.getElementById('recopy-btn');
       recopyBtn.addEventListener('click', async () => {
         const ok = await copyText(lastSummary);
-        recopyBtn.textContent = ok ? '복사 완료! 채팅창에 붙여넣어 주세요' : '복사에 실패했어요. 내용을 직접 선택해 주세요';
+        recopyBtn.textContent = ok ? '복사 완료! 채팅창에 붙여넣어 주세요' : '복사 실패 · 직접 선택해 주세요';
       });
     }
 
