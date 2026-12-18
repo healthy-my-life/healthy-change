@@ -1,23 +1,26 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#157347" />
   <title>건강한 변화 · 3개월 -34kg</title>
   <style>
     :root {
+      --green: #157347;
+      --green-dark: #0f5735;
+      --green-soft: #e6f4ec;
       --bg: #f6f8f5;
-      --surface: #ffffff;
-      --surface-soft: #eef4f0;
+      --white: #ffffff;
       --text: #18221c;
-      --text-muted: #5a6860;
-      --accent: #157347;
-      --accent-dark: #0f5735;
-      --accent-soft: #e6f4ec;
-      --border: #dfe7e1;
-      --danger: #c93b3b;
-      --radius: 16px;
-      --shadow: 0 6px 24px rgba(18, 36, 25, 0.06);
+      --text-muted: #5c6b62;
+      --border: #dfe8e1;
+      --kakao: #FEE500;
+      --kakao-text: #191919;
+      --radius: 20px;
+      --shadow: 0 8px 26px rgba(15, 87, 53, 0.07);
+      --shadow-sm: 0 3px 12px rgba(15, 87, 53, 0.06);
+      --nav-h: 68px;
     }
 
     * {
@@ -25,65 +28,416 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+    }
+
+    body {
+      background: #eaf1ec;
       color: var(--text);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
       line-height: 1.55;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 560px;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* ---------- App shell ---------- */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
       margin: 0 auto;
-      padding: 20px 16px calc(36px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg);
+      box-shadow: 0 0 60px rgba(15, 87, 53, 0.10);
     }
 
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px 20px;
-      box-shadow: var(--shadow);
-      text-align: center;
-      margin-bottom: 18px;
+    /* ---------- Top marquee ---------- */
+    .marquee {
+      background: linear-gradient(90deg, var(--green-dark), var(--green) 55%, var(--green-dark));
+      color: #ffffff;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
     }
 
-    .badge {
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 30s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      padding: 9px 28px 9px 16px;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation-duration: 80s; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Sticky app header ---------- */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+    }
+
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 6px 14px;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      font-size: 16px;
+      flex: 0 0 30px;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
       border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .header-cta {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(21, 115, 71, 0.25);
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .header-cta:hover { background: var(--green-dark); }
+    .header-cta:active { transform: scale(0.97); }
+
+    /* ---------- Main ---------- */
+    .app-main {
+      padding: 16px 16px calc(var(--nav-h) + 38px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    section {
+      scroll-margin-top: 70px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 7px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .section-header h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+
+    .section-header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 18px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 244, 236, 0.95) 0%, rgba(230, 244, 236, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      margin-bottom: 13px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-size: 30px;
+      line-height: 1.26;
+      letter-spacing: -0.045em;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .hero-title .hl {
+      color: var(--green-dark);
+      background: linear-gradient(transparent 62%, var(--green-soft) 62%);
+      padding: 0 2px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #3a4a41;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-point .pt-icon {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .hero-point.accent {
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .hero-point.accent .pt-icon {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .hero-ctas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
       margin-bottom: 12px;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 50px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 14px;
       font-weight: 800;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
+      border: none;
+      text-align: center;
     }
 
-    .hero p {
-      margin: 0 0 18px;
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(21, 115, 71, 0.26);
+    }
+
+    .btn-primary:hover { background: var(--green-dark); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--green-dark);
+      border: 1.5px solid #cfe0d5;
+    }
+
+    .btn-outline:hover { background: var(--green-soft); }
+
+    .quick-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 13px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #edf7f1 0%, #e6f4ec 100%);
+      border: 1px solid #c6e2d2;
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    .quick-card:active { transform: scale(0.99); }
+    .quick-card:hover { box-shadow: 0 6px 16px rgba(15, 87, 53, 0.10); }
+
+    .quick-icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quick-text strong {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .quick-text span {
+      font-size: 11.5px;
       color: var(--text-muted);
-      font-size: 15px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .quick-arrow {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .ba-card {
       position: relative;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #111;
+      background: #0f1f17;
     }
 
     .ba-card img {
@@ -95,52 +449,76 @@
     .ba-labels {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #18221c;
+      background: linear-gradient(90deg, #12271c, #0f3524);
       color: #fff;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       padding: 10px 0;
+      text-align: center;
     }
 
     .ba-labels span:first-child {
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-      color: #c8d1cb;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      color: #b9c9bf;
     }
 
     .ba-labels span:last-child {
-      color: #7ee2a8;
+      color: #86e3ad;
     }
 
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .section-header {
-      margin-bottom: 16px;
-    }
-
-    .section-header h2 {
-      margin: 0 0 6px;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-header p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .checklist {
+    /* ---------- Program pillars ---------- */
+    .pillars {
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 15px 14px;
+      border-radius: 16px;
+      background: #f4f9f6;
+      border: 1px solid #e2eee7;
+    }
+
+    .pillar-icon {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #fff;
+      border: 1px solid #dcebe2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-body h3 {
+      margin: 1px 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .pillar-body p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- Checklist ---------- */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
     .check-item {
@@ -152,30 +530,29 @@
       padding: 13px 14px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
-      background: var(--surface);
+      background: #fcfdfc;
       color: var(--text);
       text-align: left;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
       font: inherit;
     }
 
-    .check-item:active {
-      transform: scale(0.99);
-    }
+    .check-item:active { transform: scale(0.99); }
 
     .check-item.checked {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: 0 4px 12px rgba(21, 115, 71, 0.10);
     }
 
     .check-box {
       flex: 0 0 22px;
       width: 22px;
       height: 22px;
-      margin-top: 2px;
-      border-radius: 6px;
-      border: 2px solid #b8c6bd;
+      margin-top: 1px;
+      border-radius: 7px;
+      border: 2px solid #b9c8bf;
       background: #fff;
       display: inline-flex;
       align-items: center;
@@ -184,65 +561,246 @@
     }
 
     .check-item.checked .check-box {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--green);
+      border-color: var(--green);
     }
 
     .check-box svg {
       width: 14px;
       height: 14px;
       stroke: #fff;
-      stroke-width: 3;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
       fill: none;
       opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
     .check-item.checked .check-box svg {
       opacity: 1;
+      transform: scale(1);
     }
 
     .check-text {
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.45;
+      letter-spacing: -0.015em;
     }
 
     .check-tag {
-      font-weight: 700;
-      color: var(--accent-dark);
+      font-weight: 800;
+      color: var(--green-dark);
       margin-right: 4px;
     }
 
     .count-bar {
       margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent-dark);
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #f4f9f6;
+      border: 1px solid #e2eee7;
+    }
+
+    .count-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 9px;
     }
 
+    .count-row #checked-count {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .progress {
+      height: 7px;
+      border-radius: 999px;
+      background: #dcebe2;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), #2a9d67);
+      transition: width 0.28s ease;
+    }
+
+    .diagnosis {
+      margin-top: 12px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #f8faf8;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .diagnosis-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .diagnosis-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: var(--text-muted);
+    }
+
+    .diagnosis-text .diag-tag {
+      font-weight: 900;
+      margin-right: 3px;
+    }
+
+    .diagnosis.level-1 {
+      background: #fff9e6;
+      border-color: #f2e0a6;
+    }
+    .diagnosis.level-1 .diagnosis-text,
+    .diagnosis.level-1 .diagnosis-label,
+    .diagnosis.level-1 .diag-tag { color: #8a6200; }
+
+    .diagnosis.level-2 {
+      background: #fff1e8;
+      border-color: #f5cfb6;
+    }
+    .diagnosis.level-2 .diagnosis-text,
+    .diagnosis.level-2 .diagnosis-label,
+    .diagnosis.level-2 .diag-tag { color: #b0480f; }
+
+    .diagnosis.level-3 {
+      background: #fdecec;
+      border-color: #f3bdbd;
+    }
+    .diagnosis.level-3 .diagnosis-text,
+    .diagnosis.level-3 .diagnosis-label,
+    .diagnosis.level-3 .diag-tag { color: #b32626; }
+
+    /* ---------- Q&A accordion ---------- */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .qa-item {
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: #fcfdfc;
+      overflow: hidden;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .qa-item.open {
+      border-color: #bfdfcd;
+      background: #f6fbf8;
+    }
+
+    .qa-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .qa-q-mark {
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .qa-chevron {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, background 0.15s ease;
+    }
+
+    .qa-item.open .qa-chevron {
+      transform: rotate(180deg);
+      background: var(--green);
+      color: #fff;
+    }
+
+    .qa-chevron svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .qa-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .qa-answer-inner {
+      padding: 0 14px 15px 30px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #44554b;
+      letter-spacing: -0.015em;
+    }
+
+    .qa-answer-inner strong {
+      color: var(--green-dark);
+    }
+
+    /* ---------- Apply form ---------- */
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .form-group label {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       margin-bottom: 6px;
+      letter-spacing: -0.01em;
     }
 
     .req {
-      color: var(--danger);
+      color: #c93b3b;
       margin-left: 2px;
     }
 
-    .form-group input,
-    .form-group textarea {
+    .form-group input {
       width: 100%;
       padding: 13px 14px;
       border-radius: 12px;
@@ -252,18 +810,15 @@
       font: inherit;
       font-size: 15px;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
+    .form-group input::placeholder { color: #9aaa9f; }
+
+    .form-group input:focus {
+      border-color: var(--green);
       background: #fff;
-    }
-
-    .form-group textarea {
-      min-height: 82px;
-      resize: vertical;
+      box-shadow: 0 0 0 3px rgba(21, 115, 71, 0.12);
     }
 
     .submit-btn {
@@ -271,57 +826,71 @@
       min-height: 54px;
       border: none;
       border-radius: 14px;
-      background: var(--accent);
-      color: #fff;
-      font: inherit;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.08s ease;
-      margin-top: 4px;
-    }
-
-    .submit-btn:hover {
-      background: var(--accent-dark);
-    }
-
-    .submit-btn:active {
-      transform: scale(0.99);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .submit-btn.kakao {
-      background: #FEE500;
-      color: #191919;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      background: var(--kakao);
+      color: var(--kakao-text);
+      font: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+      margin-top: 4px;
+      box-shadow: 0 6px 16px rgba(190, 170, 0, 0.18);
     }
 
-    .submit-btn.kakao:hover {
-      background: #f2d900;
-    }
+    .submit-btn:hover { background: #f2d900; }
+    .submit-btn:active { transform: scale(0.99); }
 
-    .submit-btn.kakao svg {
+    .submit-btn svg {
       width: 20px;
       height: 20px;
       flex: 0 0 20px;
     }
 
+    .form-hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #b9dec9;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #fdecec;
+      color: #c93b3b;
+      border: 1px solid #f4c2c2;
+    }
+
     .status-msg strong {
       display: block;
-      font-size: 15px;
-      margin-bottom: 6px;
+      font-size: 14.5px;
+      margin-bottom: 5px;
     }
 
     .status-msg p {
-      margin: 0 0 12px;
-      font-size: 13.5px;
+      margin: 0 0 11px;
+      font-size: 13px;
     }
 
     .recopy-btn {
@@ -329,121 +898,392 @@
       width: 100%;
       min-height: 44px;
       border-radius: 11px;
-      border: 1.5px solid var(--accent);
+      border: 1.5px solid var(--green);
       background: #fff;
-      color: var(--accent-dark);
+      color: var(--green-dark);
       font: inherit;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .recopy-btn:active {
-      transform: scale(0.99);
-    }
+    .recopy-btn:active { transform: scale(0.99); }
 
     .kakao-link {
       display: block;
       margin-top: 8px;
-      padding: 11px 12px;
+      padding: 12px;
       border-radius: 11px;
-      background: #FEE500;
-      color: #191919;
-      font-size: 14px;
+      background: var(--kakao);
+      color: var(--kakao-text);
+      font-size: 13.5px;
       font-weight: 800;
       text-align: center;
       text-decoration: none;
     }
 
-    .kakao-link:active {
-      background: #f2d900;
-    }
-
-    .status-msg {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      display: none;
-    }
-
-    .status-msg.success {
-      display: block;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: 1px solid #b9dec9;
-    }
-
-    .status-msg.error {
-      display: block;
-      background: #fdecec;
-      color: var(--danger);
-      border: 1px solid #f4c2c2;
-    }
+    .kakao-link:active { background: #f2d900; }
 
     .footer-note {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 8px;
+      margin: 2px 0 0;
+      line-height: 1.6;
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    /* ---------- Floating Kakao button ---------- */
+    .kakao-float {
+      position: fixed;
+      z-index: 55;
+      right: max(16px, calc((100vw - 480px) / 2 + 16px));
+      bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--kakao);
+      color: var(--kakao-text);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 20px rgba(25, 25, 25, 0.18);
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .kakao-float:hover { background: #f2d900; }
+    .kakao-float:active { transform: scale(0.96); }
+
+    .kakao-float svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+    }
+
+    .kakao-float .float-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--kakao-text);
+      color: var(--kakao);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 22px;
+    }
+
+    .kakao-float .float-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* ---------- Bottom sticky navigation ---------- */
+    .bottom-nav {
+      position: fixed;
+      z-index: 60;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 20px rgba(15, 87, 53, 0.07);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      color: #7b8a81;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: background 0.15s ease, color 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 17px;
+      line-height: 1.1;
+      filter: grayscale(0.25);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .nav-item.active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .nav-item.active .nav-icon {
+      filter: none;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 360px) {
+      .hero-title { font-size: 27px; }
+      .hero-ctas { gap: 7px; }
+      .btn { font-size: 13px; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="hero">
-      <div class="badge">3개월 -34kg 실제 변화</div>
-      <h1>건강한 변화, 저도 직접 해냈습니다</h1>
-      <p>아침·저녁만 조금 조절하고, 점심은 안 되는 음식만 빼면 어느 정도 선에서는 편하게 먹을 수 있어요.<br>사람마다 필요한 영양이 다르기 때문에 다 똑같이 들어가지 않습니다.</p>
-      <p style="margin-top: -8px; font-weight: 600; color: var(--accent-dark);">저처럼 감량뿐만 아니라 건강한 증량도 가능하고, 근육도 얼마든지 키울 수 있어요.<br>먼저 내 몸에 해당하는 신호가 있는지 체크해 보세요.</p>
-      <div class="ba-card">
-        <img src="before-after.jpg" alt="3개월 34kg 감량 비포 애프터" />
-        <div class="ba-labels">
-          <span>BEFORE</span>
-          <span>AFTER · 3개월 -34kg</span>
-        </div>
+  <div class="app-shell">
+    <!-- 1. Top Marquee Banner -->
+    <div class="marquee" role="marquee" aria-label="건강한 변화 안내">
+      <div class="marquee-track">
+        <span class="marquee-text">🌿 3개월 -34kg 실제 변화 · 🥗 점심 일반식 · 아침/저녁 맞춤 영양 · 💪 감량·증량·근육 맞춤 관리 · 💬 1:1 무료 건강체크</span>
+        <span class="marquee-text" aria-hidden="true">🌿 3개월 -34kg 실제 변화 · 🥗 점심 일반식 · 아침/저녁 맞춤 영양 · 💪 감량·증량·근육 맞춤 관리 · 💬 1:1 무료 건강체크</span>
       </div>
-    </section>
+    </div>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>내 몸 상태 체크리스트</h2>
-        <p>해당되는 항목을 모두 눌러서 체크해 주세요.</p>
+    <!-- 2. Sticky App Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="#home" class="brand" aria-label="건강한 변화 홈">
+          <span class="brand-mark" aria-hidden="true">🌿</span>
+          <span class="brand-name">건강한 변화</span>
+          <span class="pill-badge">1:1 맞춤 코칭</span>
+        </a>
+        <a href="#check" class="header-cta">🩺 체크하기</a>
       </div>
-      <div class="checklist" id="checklist"></div>
-      <div class="count-bar">
-        <span>현재 체크한 항목</span>
-        <span id="checked-count">0 / 10개</span>
-      </div>
-    </section>
+    </header>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>같이 시작해 보기 신청</h2>
-        <p>이름과 연락처를 적고 아래 버튼을 누르면 신청 내용이 자동으로 복사되고, 1:1 카카오톡 상담 채팅이 열립니다. 열린 채팅창에 붙여넣어 보내주시면 바로 상담 도와드릴게요.</p>
-      </div>
-      <form id="apply-form">
-        <div class="form-group">
-          <label for="name">이름 <span class="req">*</span></label>
-          <input id="name" name="name" type="text" placeholder="예: 홍길동" required />
-        </div>
-        <div class="form-group">
-          <label for="phone">연락처 <span class="req">*</span></label>
-          <input id="phone" name="phone" type="tel" placeholder="예: 010-1234-5678" required />
-        </div>
-        <button type="submit" class="submit-btn kakao" id="submit-btn">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.99 3 3 6.14 3 10.02c0 2.5 1.64 4.69 4.13 5.94-.18.63-.65 2.29-.75 2.65-.12.45.17.44.35.32.15-.1 2.35-1.56 3.31-2.2.64.09 1.3.14 1.96.14 5.01 0 9-3.14 9-7.02S17.01 3 12 3z"/></svg>
-          카카오톡으로 상담 신청하기
-        </button>
-        <div id="status-msg" class="status-msg"></div>
-      </form>
-    </section>
+    <main class="app-main">
+      <!-- 3. Hero Section -->
+      <section class="hero" id="home">
+        <div class="hero-badge">🌿 3개월 -34kg 실제 변화</div>
+        <h1 class="hero-title">굶지 말고,<br><span class="hl">건강하게</span> 바꿔요.</h1>
 
-    <p class="footer-note">입력하신 정보는 상담 연락을 위해서만 사용됩니다.</p>
-  </main>
+        <div class="hero-points">
+          <p class="hero-point">
+            <span class="pt-icon" aria-hidden="true">✓</span>
+            <span>아침·저녁만 조금 조절하고, 점심은 안 되는 음식만 빼면 어느 정도 선에서는 편하게 먹을 수 있어요.</span>
+          </p>
+          <p class="hero-point">
+            <span class="pt-icon" aria-hidden="true">✓</span>
+            <span>사람마다 필요한 영양이 다르기 때문에 다 똑같이 들어가지 않습니다.</span>
+          </p>
+          <p class="hero-point accent">
+            <span class="pt-icon" aria-hidden="true">✓</span>
+            <span>감량뿐만 아니라 건강한 증량도 가능하고, 근육도 얼마든지 키울 수 있어요!</span>
+          </p>
+        </div>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#check">🩺 1분 건강체크</a>
+          <a class="btn btn-outline" href="#program">📋 관리 방식 보기</a>
+        </div>
+
+        <a class="quick-card" href="#check">
+          <span class="quick-icon" aria-hidden="true">🩺</span>
+          <span class="quick-text">
+            <strong>내 몸 컨디션 체크하기</strong>
+            <span>10가지 신호 체크하고 내 몸 상태 확인하기</span>
+          </span>
+          <span class="quick-arrow">체크하기 →</span>
+        </a>
+
+        <div class="ba-card">
+          <img src="before-after.jpg" alt="3개월 34kg 감량 비포 애프터" />
+          <div class="ba-labels">
+            <span>BEFORE</span>
+            <span>AFTER · 3개월 -34kg</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Program Pillars Section -->
+      <section class="card" id="program">
+        <div class="section-header">
+          <div class="section-eyebrow">PROGRAM</div>
+          <h2>건강한 변화의 관리 방식</h2>
+          <p>굶지 않고, 내 몸에 맞게 바꾸는 세 가지 원칙이에요.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">🥗</span>
+            <div class="pillar-body">
+              <h3>점심은 일반식 그대로</h3>
+              <p>안 되는 음식만 빼면 어느 정도 선에서는 편하게 드실 수 있어요.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">🧬</span>
+            <div class="pillar-body">
+              <h3>사람마다 다른 맞춤 영양</h3>
+              <p>필요한 영양이 모두 다르기 때문에 똑같이 들어가지 않아요.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true">💪</span>
+            <div class="pillar-body">
+              <h3>감량 · 증량 · 근육 모두 가능</h3>
+              <p>3개월 -34kg 감량은 물론 건강한 증량·근육 증가까지!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Interactive Health Checklist -->
+      <section class="card" id="check">
+        <div class="section-header">
+          <div class="section-eyebrow">SELF CHECK</div>
+          <h2>내 몸 상태 체크리스트</h2>
+          <p>해당되는 항목을 모두 눌러서 체크해 주세요.</p>
+        </div>
+
+        <div class="checklist" id="checklist"></div>
+
+        <div class="count-bar">
+          <div class="count-row">
+            <span>현재 체크한 항목</span>
+            <span id="checked-count">0 / 10개</span>
+          </div>
+          <div class="progress" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="diagnosis level-0" id="diagnosis" aria-live="polite">
+          <div class="diagnosis-label">🩺 자가진단 결과</div>
+          <p class="diagnosis-text" id="diagnosis-text">해당되는 항목을 눌러 체크해 보세요.</p>
+        </div>
+      </section>
+
+      <!-- 6. Accordion Q&A -->
+      <section class="card" id="qna">
+        <div class="section-header">
+          <div class="section-eyebrow">Q &amp; A</div>
+          <h2>자주 묻는 질문</h2>
+          <p>궁금한 점을 눌러서 확인해 보세요.</p>
+        </div>
+
+        <div class="qa-list" id="qa-list">
+          <div class="qa-item open">
+            <button type="button" class="qa-question" aria-expanded="true">
+              <span><span class="qa-q-mark">Q.</span>점심은 정말 일반식으로 먹어도 되나요?</span>
+              <span class="qa-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="qa-answer">
+              <div class="qa-answer-inner">
+                네, <strong>점심은 일반식 그대로</strong> 드셔도 됩니다. 아침·저녁만 조금 조절하고, 점심에는 안 되는 음식만 빼면 어느 정도 선에서는 편하게 드실 수 있어요. 무리하게 굶지 않아도 됩니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <button type="button" class="qa-question" aria-expanded="false">
+              <span><span class="qa-q-mark">Q.</span>감량 말고 증량이나 근육 키우기도 가능한가요?</span>
+              <span class="qa-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="qa-answer">
+              <div class="qa-answer-inner">
+                가능합니다. <strong>감량뿐만 아니라 건강한 증량도 가능하고, 근육도 얼마든지 키울 수 있어요.</strong> 사람마다 필요한 영양이 다르기 때문에 내 몸에 맞는 방향으로 관리합니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <button type="button" class="qa-question" aria-expanded="false">
+              <span><span class="qa-q-mark">Q.</span>상담 신청하면 어떻게 진행되나요?</span>
+              <span class="qa-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="qa-answer">
+              <div class="qa-answer-inner">
+                아래 상담 신청에서 이름과 연락처를 적어 주시면, 체크한 항목과 함께 신청 내용이 복사되고 <strong>카카오톡 1:1 오픈채팅</strong>이 열립니다. 열린 채팅창에 붙여넣어 보내주시면 내용을 확인하고 1:1로 안내해 드려요.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Application Form -->
+      <section class="card" id="apply">
+        <div class="section-header">
+          <div class="section-eyebrow">APPLY</div>
+          <h2>1:1 무료 상담 신청</h2>
+          <p>이름과 연락처를 적고 버튼을 누르면 신청 내용이 자동으로 복사되고, 1:1 카카오톡 상담 채팅이 열립니다.</p>
+        </div>
+
+        <form id="apply-form">
+          <div class="form-group">
+            <label for="name">이름 <span class="req">*</span></label>
+            <input id="name" name="name" type="text" placeholder="예: 홍길동" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">연락처 <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" placeholder="예: 010-1234-5678" autocomplete="tel" required />
+          </div>
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3C6.99 3 3 6.14 3 10.02c0 2.5 1.64 4.69 4.13 5.94-.18.63-.65 2.29-.75 2.65-.12.45.17.44.35.32.15-.1 2.35-1.56 3.31-2.2.64.09 1.3.14 1.96.14 5.01 0 9-3.14 9-7.02S17.01 3 12 3z"/></svg>
+            카카오톡으로 상담 신청하기
+          </button>
+          <p class="form-hint">버튼을 누르면 신청 내용이 복사되고 카카오톡 오픈채팅이 열립니다.</p>
+          <div id="status-msg" class="status-msg"></div>
+        </form>
+      </section>
+
+      <p class="footer-note">
+        <span class="footer-brand">건강한 변화</span><br />
+        입력하신 정보는 상담 연락을 위해서만 사용됩니다.
+      </p>
+    </main>
+  </div>
+
+  <!-- 8-1. Floating Kakao Button -->
+  <a class="kakao-float" href="https://open.kakao.com/o/sce1KW1i" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 상담 열기">
+    <span class="float-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.99 3 3 6.14 3 10.02c0 2.5 1.64 4.69 4.13 5.94-.18.63-.65 2.29-.75 2.65-.12.45.17.44.35.32.15-.1 2.35-1.56 3.31-2.2.64.09 1.3.14 1.96.14 5.01 0 9-3.14 9-7.02S17.01 3 12 3z"/></svg>
+    </span>
+    카톡 상담
+  </a>
+
+  <!-- 8-2. Bottom Sticky Navigation Bar -->
+  <nav class="bottom-nav" aria-label="빠른 메뉴">
+    <a href="#home" class="nav-item active" data-nav="home">
+      <span class="nav-icon" aria-hidden="true">🏠</span>
+      <span>홈</span>
+    </a>
+    <a href="#check" class="nav-item" data-nav="check">
+      <span class="nav-icon" aria-hidden="true">🩺</span>
+      <span>건강체크</span>
+    </a>
+    <a href="#qna" class="nav-item" data-nav="qna">
+      <span class="nav-icon" aria-hidden="true">❓</span>
+      <span>Q&amp;A</span>
+    </a>
+    <a href="#apply" class="nav-item" data-nav="apply">
+      <span class="nav-icon" aria-hidden="true">💬</span>
+      <span>상담신청</span>
+    </a>
+  </nav>
 
   <script>
+    /* ---------- Checklist data (unchanged) ---------- */
     const ITEMS = [
       { tag: '만성피로', text: '자도 개운치 않고 늘 몸이 무겁다.' },
       { tag: '피부신호', text: '안색이 칙칙하고 트러블이 잦다.' },
@@ -459,7 +1299,36 @@
 
     const checklistEl = document.getElementById('checklist');
     const countEl = document.getElementById('checked-count');
+    const progressFill = document.getElementById('progress-fill');
+    const diagnosisEl = document.getElementById('diagnosis');
+    const diagnosisTextEl = document.getElementById('diagnosis-text');
     const selected = new Set();
+
+    function getDiagnosis(count) {
+      if (count === 0) {
+        return { level: 0, tag: '', text: '해당되는 항목을 눌러 체크해 보세요.' };
+      }
+      if (count <= 2) {
+        return { level: 1, tag: '[주의]', text: '독소 축적 시작, 컨디션 저하 단계' };
+      }
+      if (count <= 5) {
+        return { level: 2, tag: '[위험]', text: '만성 염증 진행, 신체기능 저하 단계' };
+      }
+      return { level: 3, tag: '[심각]', text: '시스템 고장, 집중 해독 관리 필요!' };
+    }
+
+    function updateDiagnosis() {
+      const count = selected.size;
+      const d = getDiagnosis(count);
+      diagnosisEl.className = 'diagnosis level-' + d.level;
+      if (d.tag) {
+        diagnosisTextEl.innerHTML = '<span class="diag-tag">' + d.tag + '</span> ' + d.text;
+      } else {
+        diagnosisTextEl.textContent = d.text;
+      }
+      countEl.textContent = count + ' / ' + ITEMS.length + '개';
+      progressFill.style.width = (count / ITEMS.length * 100) + '%';
+    }
 
     function renderChecklist() {
       checklistEl.innerHTML = '';
@@ -467,6 +1336,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'check-item' + (selected.has(idx) ? ' checked' : '');
+        btn.setAttribute('aria-pressed', selected.has(idx) ? 'true' : 'false');
         btn.innerHTML = `
           <span class="check-box" aria-hidden="true">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -483,14 +1353,46 @@
         });
         checklistEl.appendChild(btn);
       });
-      countEl.textContent = `${selected.size} / ${ITEMS.length}개`;
+      updateDiagnosis();
     }
 
     renderChecklist();
 
+    /* ---------- Q&A accordion ---------- */
+    function setQaState(item, open) {
+      const question = item.querySelector('.qa-question');
+      const answer = item.querySelector('.qa-answer');
+      item.classList.toggle('open', open);
+      question.setAttribute('aria-expanded', open ? 'true' : 'false');
+      answer.style.maxHeight = open ? answer.scrollHeight + 'px' : '0px';
+    }
+
+    document.querySelectorAll('.qa-item').forEach((item) => {
+      const question = item.querySelector('.qa-question');
+      question.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.qa-item').forEach((other) => {
+          if (other !== item) setQaState(other, false);
+        });
+        setQaState(item, !isOpen);
+      });
+    });
+
+    // First item open by default
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.qa-item.open').forEach((item) => setQaState(item, true));
+    });
+    document.querySelectorAll('.qa-item.open').forEach((item) => setQaState(item, true));
+
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.qa-item.open .qa-answer').forEach((answer) => {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      });
+    });
+
+    /* ---------- Application form ---------- */
     const form = document.getElementById('apply-form');
     const statusMsg = document.getElementById('status-msg');
-
     const KAKAO_URL = 'https://open.kakao.com/o/sce1KW1i';
     let lastSummary = '';
 
@@ -580,6 +1482,39 @@
       selected.clear();
       renderChecklist();
     });
+
+    /* ---------- Bottom nav scroll spy ---------- */
+    const navItems = Array.from(document.querySelectorAll('.nav-item'));
+    const spySections = ['home', 'program', 'check', 'qna', 'apply']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    function updateNav() {
+      const probe = window.scrollY + 120;
+      let current = 'home';
+      spySections.forEach((sec) => {
+        if (sec.offsetTop <= probe) current = sec.id;
+      });
+      if (current === 'program') current = 'home';
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+        current = 'apply';
+      }
+      navItems.forEach((item) => {
+        item.classList.toggle('active', item.dataset.nav === current);
+      });
+    }
+
+    let navTicking = false;
+    window.addEventListener('scroll', () => {
+      if (navTicking) return;
+      navTicking = true;
+      window.requestAnimationFrame(() => {
+        updateNav();
+        navTicking = false;
+      });
+    }, { passive: true });
+    window.addEventListener('load', updateNav);
+    updateNav();
   </script>
 </body>
 </html>
