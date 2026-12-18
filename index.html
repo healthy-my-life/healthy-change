@@ -1783,7 +1783,12 @@
             res
               .json()
               .catch(() => ({}))
-              .then((data) => ({ ok: res.ok, status: res.status, data }))
+              .then((data) => ({
+                // FormSubmit은 접수되지 않았을 때도 HTTP 200 + success:"false"로 답한다.
+                ok: res.ok && String(data && data.success).toLowerCase() !== 'false',
+                status: res.status,
+                data
+              }))
           )
           .catch((err) => ({ ok: false, status: 0, error: String(err) }));
       } catch (err) {
